@@ -1,0 +1,16 @@
+name: orbit_ai
+description: A mobile AI workspace — independent portfolio project.
+publish_to: none
+version: 0.1.0+1
+environment:
+  sdk: ^3.13.7
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_riverpod: ^3.4.3
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  very_good_analysis: ^10.3.0
+flutter:
+  uses-material-design: true

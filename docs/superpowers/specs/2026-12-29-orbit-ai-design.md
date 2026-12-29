@@ -1,0 +1,4 @@
+# Orbit AI mobile workspace — initial integration
+Build a standalone Android/iOS Flutter portfolio project with a violet/dark workspace, responsive layout, real API-backed chat, and no copied company code. The initial vertical slice connects the mobile chat to a Python FastAPI service, with explicit demo mode (no credentials) and optional server-side live model integration. No user documents or secrets are bundled.
+Scope: home, chat, error/retry handling, and task/document/voice roadmap. Document retrieval, persistence, authentication, voice, AI task management, streaming and PostgreSQL are later milestones, not implemented by this slice.
+Use feature-first directories, Riverpod, strict linting, explicit async error handling, reproducible tests. API secrets belong only on the server; live backend is intended for local development until auth/rate limiting are added.
