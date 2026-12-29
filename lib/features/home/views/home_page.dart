@@ -1,10 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:orbit_ai/config/app_theme.dart';
 import 'package:orbit_ai/features/chat/views/chat_page.dart';
+import 'package:orbit_ai/features/workspace/workspace_pages.dart';
 
-class HomePage extends StatelessWidget {
+class HomePage extends StatefulWidget {
   const HomePage({super.key});
 
+  @override
+  State<HomePage> createState() => _HomePageState();
+}
+
+class _HomePageState extends State<HomePage> {
+  final _documents = <WorkspaceDocument>[];
+  final _tasks = <WorkspaceTask>[];
   void _openChat(BuildContext context) {
     Navigator.of(context).push<void>(
       MaterialPageRoute<void>(builder: (_) => const ChatPage()),
@@ -78,10 +86,15 @@ class HomePage extends StatelessWidget {
                 onTap: () => _openChat(context),
               ),
               const SizedBox(height: 12),
-              const _FeatureTile(
+              _FeatureTile(
                 icon: Icons.description_outlined,
                 title: 'Documents',
-                description: 'Planned • PDF analysis',
+                description: 'Text library and document Q&A',
+                onTap: () => Navigator.of(context).push<void>(
+                  MaterialPageRoute(
+                    builder: (_) => DocumentLibrary(documents: _documents),
+                  ),
+                ),
               ),
               const SizedBox(height: 12),
               const _FeatureTile(
@@ -90,10 +103,13 @@ class HomePage extends StatelessWidget {
                 description: 'Planned • voice input',
               ),
               const SizedBox(height: 12),
-              const _FeatureTile(
+              _FeatureTile(
                 icon: Icons.task_alt,
                 title: 'AI Tasks',
-                description: 'Planned • actionable checklists',
+                description: 'Actionable checklists',
+                onTap: () => Navigator.of(context).push<void>(
+                  MaterialPageRoute(builder: (_) => TasksPage(tasks: _tasks)),
+                ),
               ),
             ],
           ),

@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: shaukatali-orbit-ai-api
+    runtime: docker
+    plan: free
+    branch: main
+    healthCheckPath: /health
+    envVars:
+      - key: PORTFOLIO_ACCESS_TOKEN
+        generateValue: true
+      - key: ORBIT_API_KEY
+        sync: false
+      - key: ORBIT_MODEL
+        sync: false

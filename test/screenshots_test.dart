@@ -85,5 +85,42 @@ void main() {
     await tester.tap(find.byTooltip('Send message'));
     await tester.pumpAndSettle();
     await _capture(tester, key, 'chat');
+
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(find.text('Documents'), 150);
+    await tester.tap(find.text('Documents'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Add text document'));
+    await tester.pumpAndSettle();
+    await tester.enterText(
+      find.byKey(const Key('document-title')),
+      'Sprint notes',
+    );
+    await tester.enterText(
+      find.byKey(const Key('document-body')),
+      'Ship tested features. Review accessibility and document API contracts.',
+    );
+    await tester.ensureVisible(find.text('Save document'));
+    await tester.tap(find.text('Save document'));
+    await tester.pumpAndSettle();
+    await _capture(tester, key, 'documents');
+    await tester.tap(find.text('Sprint notes'));
+    await tester.pumpAndSettle();
+    await _capture(tester, key, 'document-detail');
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(find.text('AI Tasks'), 150);
+    await tester.tap(find.text('AI Tasks'));
+    await tester.pumpAndSettle();
+    await tester.enterText(
+      find.byKey(const Key('task-input')),
+      'Review sprint',
+    );
+    await tester.tap(find.byTooltip('Add task'));
+    await tester.pumpAndSettle();
+    await _capture(tester, key, 'tasks');
   }, skip: !captureEnabled);
 }
